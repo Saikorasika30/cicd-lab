@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cicd-lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cicd-lab
+  template:
+    metadata:
+      labels:
+        app: cicd-lab
+    spec:
+      containers:
+        - name: cicd-lab
+          image: saii30/cicd-lab:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
